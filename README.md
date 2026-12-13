@@ -26,7 +26,7 @@ pride_data/     <- the analysis/ and metadata/ folders of the MassIVE deposit, u
                    (Supplementary Figure 1a); put it into pride_data/analysis/figure2/
 data/           <- committed reference data (funscores, mouse_kegg_annotation,
                    *_conditionSetup.tsv) — already in the repo
-tables/         <- committed manuscript tables (Supplementary_Table_3, Supplementary Data 1-2, …)
+tables/         <- committed manuscript tables (Supplementary Tables 1-2, Supplementary Data 1-3)
 raw_data/facs/  <- CytExpert SRT exports of the FACS sorts (folders 20250423/, 20250613/,
                    20250627/), unchanged; gitignored; not in the data deposit (available from the
                    corresponding author on request). Needed only for Supplementary Figure 6
@@ -64,13 +64,13 @@ versions, are kept locally under `archive/` and are not version-controlled.
 
 | Path | Contents |
 |---|---|
-| `src/` | Production Python modules: `core` (Class I collapse), `analytics_core_V04`, `limma_utils`, `PeptideCollapse_v4`, `alphaPhosHelperFunctions`, `decoupling_preprocess` (Suppl. Fig. 2), `metainfo_export` (source data), `supplementary_data` (Supplementary Data 1–2), `signor_coverage` (Supplementary Table 2), `facs_gating_figure` (Supplementary Figure 6) |
+| `src/` | Production Python modules: `core` (Class I collapse), `analytics_core_V04`, `limma_utils`, `PeptideCollapse_v4`, `alphaPhosHelperFunctions`, `decoupling_preprocess` (Suppl. Fig. 2), `metainfo_export` (source data), `supplementary_data` (Supplementary Data 2–3), `signor_coverage` (Supplementary Table 1), `facs_gating_figure` (Supplementary Figure 6) |
 | `docs/` | `REPO_STRUCTURE.md`, changelogs, manuscript context |
 | `data/` | Small reference CSVs cited by individual figures |
 | `pride_data/` | Search-engine reports from the data deposit (gitignored, large) |
 | `archive/` | Older versions, exploratory notebooks, deprecated work (gitignored) |
 | `notebooks/` | Reproduction notebooks: one per main figure (`nanoPhos_Figure{2–5}.ipynb`) and per supplementary figure (`nanoPhos_Suppl_Figure{1–5}.ipynb`) |
-| `tables/` | Committed manuscript tables (`Supplementary_Table_3.xlsx`, hydrophobic-peptide supplementary table, `Supplementary_Data_1.xlsx`, `Supplementary_Data_2.xlsx`) |
+| `tables/` | Committed manuscript tables: `Supplementary_Table_1.xlsx` (SIGNOR EGFR-pathway coverage), `Supplementary_Table_2.xlsx` (lung microdissection samples), `Supplementary_Data_1.xlsx` (hydrophobic phosphopeptides identified only by nanoPhos), `Supplementary_Data_2.xlsx` (lung Class I sites), `Supplementary_Data_3.xlsx` (phosphoDVP neuron Class I sites) |
 
 > **Note:** `src/alphaquant/` and `docs/phosphonetworks/` are large vendored/reference
 > trees and are gitignored. AlphaQuant installs from PyPI via `requirements.txt`.
@@ -114,8 +114,9 @@ Some steps read precomputed results from the deposit by default. A `REGENERATE` 
 Fig. 1o and 5d) and the decoupling summary tables in `data/decoupling_*.csv` (Suppl.
 Fig. 2).
 
-Supplementary Data 1 and 2 are rebuilt with `python src/supplementary_data.py`, and
-Supplementary Table 2 (SIGNOR EGFR-pathway coverage) with `python src/signor_coverage.py`.
+Supplementary Data 2 and 3 are rebuilt with `python src/supplementary_data.py`,
+Supplementary Data 1 (hydrophobic phosphopeptides) by `notebooks/nanoPhos_Suppl_Figure1.ipynb`, and
+Supplementary Table 1 (SIGNOR EGFR-pathway coverage) with `python src/signor_coverage.py`.
 Supplementary Figure 6 (FACS gating of all sorts) is assembled from the CytExpert plot
 exports in `raw_data/facs/` with `python src/facs_gating_figure.py`; the plots are only
 cropped and scaled.

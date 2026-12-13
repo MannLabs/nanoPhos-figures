@@ -1,4 +1,4 @@
-"""Supplementary Table 2: coverage of the curated SIGNOR EGFR-signaling pathway.
+"""Supplementary Table 1: coverage of the curated SIGNOR EGFR-signaling pathway.
 
 Pathway sites: unique (protein, residue, position) phosphorylation / dephosphorylation sites
 on proteins in the SIGNOR "EGFR Signaling" export (data/SIGNOR-EGF_25_06_26.tsv, downloaded
@@ -22,7 +22,7 @@ CLASS_I_CUTOFF = 0.75
 INPUTS = [10, 20, 50, 100, 200, 500, 1000]
 SIGNOR = Path('data/SIGNOR-EGF_25_06_26.tsv')
 EGF_REPORTS = Path('pride_data/analysis/figure2')
-OUT = Path('tables/Supplementary_Table_2.xlsx')
+OUT = Path('tables/Supplementary_Table_1.xlsx')
 PROC_META = {'Protein_group', 'Gene_group', 'PTM_0_aa', 'PTM_pos', 'PTM_mult123',
              'PTM_flank', 'PTM_Collapse_key', 'PTM_localization', 'UPD_seq'}
 AA = {'Ser': 'S', 'Thr': 'T', 'Tyr': 'Y'}

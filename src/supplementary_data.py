@@ -1,7 +1,7 @@
-"""Supplementary Data 1 and 2: Class I phosphosite matrices for the DVP datasets.
+"""Supplementary Data 2 and 3: Class I phosphosite matrices for the DVP datasets.
 
-Supplementary Data 1 = FFPE lung adenocarcinoma, all microdissected samples (Fig. 4h-l).
-Supplementary Data 2 = phosphoDVP mouse-brain neuron populations, main experiment (Fig. 5e-f).
+Supplementary Data 2 = FFPE lung adenocarcinoma, all microdissected samples (Fig. 4h-l).
+Supplementary Data 3 = phosphoDVP mouse-brain neuron populations, main experiment (Fig. 5e-f).
 
 Both are built from the wide Spectronaut PTM Site Reports with the same per-run Class I
 processing as the figures (``core.process_ptm_site_report``, cutoff 0.75). All runs are
@@ -27,7 +27,7 @@ OUT_DIR = Path('tables')
 PROC_META = {'Protein_group', 'Gene_group', 'PTM_0_aa', 'PTM_pos', 'PTM_mult123',
              'PTM_flank', 'PTM_Collapse_key', 'PTM_localization', 'UPD_seq'}
 LUNG_REPORT = Path('pride_data/analysis/figure4')
-LUNG_LEGEND = Path('tables/Supplementary_Table_3.xlsx')
+LUNG_LEGEND = Path('tables/Supplementary_Table_2.xlsx')
 NEURON_REPORT = Path('pride_data/analysis/figure5')
 NEURON_COND = Path('data/pDVP_neurons_conditionSetup.tsv')
 LUNG_TYPE = {'tumor (adenocarcinoma)': 'AC', 'normal lung': 'H'}
@@ -120,15 +120,15 @@ def write(path, title, source, sites, samples):
 def main():
     lung_src = next(LUNG_REPORT.glob('[0-9]*nanoPhos_lungAC_Report.tsv'))
     sites, samples = site_matrix(lung_src, lung_samples)
-    write(OUT_DIR / 'Supplementary_Data_1.xlsx',
-          'Supplementary Data 1. Class I phosphosites in laser-microdissected FFPE lung adenocarcinoma (AC) '
+    write(OUT_DIR / 'Supplementary_Data_2.xlsx',
+          'Supplementary Data 2. Class I phosphosites in laser-microdissected FFPE lung adenocarcinoma (AC) '
           'and adjacent healthy-appearing lung (H), all microdissected samples (Fig. 4h-l).',
           lung_src, sites, samples)
 
     neuron_src = next(NEURON_REPORT.glob('[0-9]*Whisper80_Report.tsv'))
     sites, samples = site_matrix(neuron_src, neuron_samples)
-    write(OUT_DIR / 'Supplementary_Data_2.xlsx',
-          'Supplementary Data 2. Class I phosphosites in laser-microdissected excitatory and inhibitory '
+    write(OUT_DIR / 'Supplementary_Data_3.xlsx',
+          'Supplementary Data 3. Class I phosphosites in laser-microdissected excitatory and inhibitory '
           'neurons from mouse cortex and subcortex, phosphoDVP main experiment (Fig. 5e-f).',
           neuron_src, sites, samples)
 
