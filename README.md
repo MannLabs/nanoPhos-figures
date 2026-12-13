@@ -27,6 +27,9 @@ pride_data/     <- the analysis/ and metadata/ folders of the MassIVE deposit, u
 data/           <- committed reference data (funscores, mouse_kegg_annotation,
                    *_conditionSetup.tsv) — already in the repo
 tables/         <- committed manuscript tables (Supplementary_Table_3, Supplementary Data 1-2, …)
+raw_data/facs/  <- CytExpert SRT exports of the FACS sorts (folders 20250423/, 20250613/,
+                   20250627/), unchanged; gitignored; not in the data deposit (available from the
+                   corresponding author on request). Needed only for Supplementary Figure 6
 figures/        <- figure outputs, created automatically on run
 source_data/    <- per-panel source data (MetaInfo workbook), created automatically on run
 ```
@@ -61,7 +64,7 @@ versions, are kept locally under `archive/` and are not version-controlled.
 
 | Path | Contents |
 |---|---|
-| `src/` | Production Python modules: `core` (Class I collapse), `analytics_core_V04`, `limma_utils`, `PeptideCollapse_v4`, `alphaPhosHelperFunctions`, `decoupling_preprocess` (Suppl. Fig. 2), `metainfo_export` (source data), `supplementary_data` (Supplementary Data 1–2) |
+| `src/` | Production Python modules: `core` (Class I collapse), `analytics_core_V04`, `limma_utils`, `PeptideCollapse_v4`, `alphaPhosHelperFunctions`, `decoupling_preprocess` (Suppl. Fig. 2), `metainfo_export` (source data), `supplementary_data` (Supplementary Data 1–2), `signor_coverage` (Supplementary Table 2), `facs_gating_figure` (Supplementary Figure 6) |
 | `docs/` | `REPO_STRUCTURE.md`, changelogs, manuscript context |
 | `data/` | Small reference CSVs cited by individual figures |
 | `pride_data/` | Search-engine reports from the data deposit (gitignored, large) |
@@ -113,6 +116,9 @@ Fig. 2).
 
 Supplementary Data 1 and 2 are rebuilt with `python src/supplementary_data.py`, and
 Supplementary Table 2 (SIGNOR EGFR-pathway coverage) with `python src/signor_coverage.py`.
+Supplementary Figure 6 (FACS gating of all sorts) is assembled from the CytExpert plot
+exports in `raw_data/facs/` with `python src/facs_gating_figure.py`; the plots are only
+cropped and scaled.
 
 ## Citation
 
